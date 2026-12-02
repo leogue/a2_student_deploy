@@ -1,0 +1,28 @@
+[project]
+name = "a2-student-deploy"
+version = "0.1.0"
+description = "Unitree A2 LiDAR student policy on the real robot, from a laptop (official unitree_sdk2py)"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "torch",
+    "numpy",
+    "matplotlib",
+    "unitree_sdk2py",
+    "cyclonedds>=11.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+unitree_sdk2py = { git = "https://github.com/unitreerobotics/unitree_sdk2_python", rev = "814556d15970dd2ecf1c9984e845ca02ab07e206" }
+
+[tool.uv]
+# unitree_sdk2py pins cyclonedds==0.10.2 (no wheel for recent Python / macOS arm64);
+# 11.x speaks the same DDS wire protocol.
+override-dependencies = ["cyclonedds>=11.0"]
+
+[tool.uv.build-backend]
+module-name = "a2deploy"
